@@ -1,0 +1,132 @@
+/* ===== Reset & font ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+  -webkit-font-smoothing:antialiased;
+}
+/* ===== Header xanh phía trên (chạy ngang) ===== */
+.header-block {
+  width: 100%;
+  height: 160px; /* điều chỉnh nếu muốn cao hơn/thấp hơn */
+  background: #375a73; /* xanh đậm */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: #f8e8e6;
+}
+/* inner để canh chữ sang phải (tạo khoảng trắng chừa chỗ ảnh) */
+.header-inner {
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 20px;
+  display:flex;
+  justify-content:flex-end; /* chữ nằm bên phải */
+  align-items:center;
+}
+.header-title h1 {
+  font-size: 34px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  color: #f6d6d4; /* hồng nhạt chữ */
+  text-transform: uppercase;
+}
+.header-title .subtitle {
+  color: rgba(255,255,255,0.9);
+  margin-top: 4px;
+}
+/* ===== CV wrapper: kéo lên chồng lên header-block ===== */
+.cv-wrapper {
+  max-width: 1000px;
+  margin: -80px auto 40px; /* kéo lên chồng 80px - điều chỉnh để ảnh chồng phù hợp */
+  padding: 0 12px;
+}
+/* ===== Container 2 cột ===== */
+.cv-container {
+  display: flex;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+/* Left column (màu hồng nhạt) */
+.left-column {
+  width: 35%;
+  background: #f7dedd; /* hồng nhạt */
+  padding: 24px 20px 40px 20px;
+  text-align: left;
+}
+/* Photo frame - đặt hơi nâng lên để lọt phần header */
+.photo-frame {
+  width: 100%;
+  display:flex;
+  justify-content:center;
+  margin-top: -80px; /* kéo ảnh lên để chồng một phần lên header */
+  margin-bottom: 18px;
+}
+.photo-frame img {
+  width: 170px;      /* cố định kích thước ảnh để không bị to */
+  height: 220px;
+  object-fit: cover;
+  display:block;
+  border: 12px solid #f2cfc9; /* viền màu hồng nhạt giống mẫu */
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  border-radius: 6px;
+}
+/* Card (section trong cột trái) */
+.card {
+  background: transparent;
+  margin-bottom: 18px;
+}
+.card h3 {
+  font-size: 15px;
+  color: #3a3a3a;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(0,0,0,0.06);
+  margin-bottom: 10px;
+}
+.card ul {
+  margin-left: 18px;
+  margin-top: 8px;
+  list-style: disc;
+}
+/* Right column */
+.right-column {
+  width: 65%;
+  padding: 28px 30px;
+}
+/* Highlighted sections on right */
+.section {
+  margin-bottom: 18px;
+}
+.highlight {
+  background: #f0f7ff; /* xanh nhạt nền các mục bên phải */
+  padding: 16px;
+  border-radius: 6px;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.01);
+}
+.section h4 {
+  margin-bottom: 8px;
+  color: #375a73;
+  font-size: 16px;
+}
+/* Typography small */
+.small p { margin-bottom: 8px; font-size: 14px; line-height:1.45; }
+ul li { margin-bottom: 8px; font-size: 14px; line-height:1.45; }
+
+/* Links */
+a { color: #375a73; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Responsive: rút thành 1 cột trên màn nhỏ */
+@media (max-width: 880px) {
+  .cv-container { flex-direction: column; margin-top: -40px; }
+  .left-column, .right-column { width: 100%; }
+  .header-inner { justify-content: center; }
+  .photo-frame { margin-top: -100px; } /* ảnh vẫn chồng */
+  .header-block { height: 200px; }
+}
+// Giữ lại console log để kiểm tra trang load
+console.log("CV web Huỳnh Thị Huyền Trâm đã load thành công!");
